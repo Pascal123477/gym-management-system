@@ -1,0 +1,54 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar style="--background: transparent;">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" color="light"></ion-back-button>
+    </ion-buttons>
+    <ion-title style="font-weight: 800; color: rgb(69, 197, 144);">ADD SUBSCRIPTION</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding admin-background">
+  <div style="margin-top: 20px;">
+    
+    <div class="glass-card">
+      <ion-item fill="outline" mode="md" class="ion-margin-bottom custom-glass-item">
+        <ion-label position="stacked" style="color: rgb(36, 15, 223);">Select Member</ion-label>
+        <ion-select [(ngModel)]="subscriptionData.memberId" placeholder="Choose a member" style="color: rgb(8, 230, 119);">
+          <ion-select-option *ngFor="let m of members" [value]="m._id">
+            {{ m.firstName }} {{ m.lastName }}
+          </ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item fill="outline" mode="md" class="ion-margin-bottom custom-glass-item">
+        <ion-label position="stacked" style="color: rgb(11, 221, 63);">Plan Type</ion-label>
+        <ion-select [(ngModel)]="subscriptionData.planType" style="color: rgb(11, 219, 115);">
+          <ion-select-option value="Monthly">Monthly (30 Days)</ion-select-option>
+          <ion-select-option value="Quarterly">Quarterly (90 Days)</ion-select-option>
+          <ion-select-option value="Annual">Annual (365 Days)</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item fill="outline" mode="md" class="ion-margin-bottom custom-glass-item">
+        <ion-label position="stacked" style="color: rgb(10, 223, 46);">Amount Paid (Zm)</ion-label>
+        <ion-input type="number" [(ngModel)]="subscriptionData.amountPaid" placeholder="0.00" style="color: rgb(14, 12, 12);"></ion-input>
+      </ion-item>
+
+      <ion-button expand="block" shape="round" style="margin-top: 30px; height: 50px; font-weight: 700;" (click)="saveSubscription()">
+        ACTIVATE SUBSCRIPTION
+      </ion-button>
+
+      <ion-button *ngIf="lastSubReceipt" 
+                  expand="block" 
+                  fill="outline" 
+                  color="success" 
+                  shape="round"
+                  style="margin-top: 15px; height: 50px; font-weight: 700;" 
+                  (click)="downloadSubscriptionReceipt(lastSubReceipt)">
+        <ion-icon name="download-outline" slot="start"></ion-icon>
+        DOWNLOAD RECEIPT
+      </ion-button>
+    </div>
+
+  </div>
+</ion-content>

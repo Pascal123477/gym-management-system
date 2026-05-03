@@ -1,0 +1,117 @@
+.tech-bg {
+  --background: url('../../../assets/icon/gym-fin.jpg') no-repeat center center / cover;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle, rgba(0, 20, 30, 0.4) 0%, rgba(0, 5, 10, 0.85) 100%);
+    z-index: -1;
+  }
+}
+
+.high-tech-toolbar {
+  --background: rgba(0, 10, 20, 0.8);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(0, 255, 255, 0.3);
+}
+
+.glitch-text {
+  color: #fff;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.7);
+}
+
+.status-line {
+  color: #00ffff;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  .status-dot {
+    width: 8px; height: 8px;
+    background: #00ff00;
+    border-radius: 50%;
+    margin-right: 8px;
+    box-shadow: 0 0 8px #00ff00;
+    animation: blink 1.5s infinite;
+  }
+}
+
+.main-card {
+  background: rgba(255, 255, 255, 0.03) !important;
+  backdrop-filter: blur(25px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-left: 4px solid #00ffff;
+  border-radius: 4px;
+  margin-bottom: 30px;
+}
+
+.tech-header {
+  color: #00ffff !important;
+  font-size: 0.7rem !important;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.tech-item {
+  --background: rgba(0, 0, 0, 0.2) !important;
+  border: 1px solid rgba(0, 255, 255, 0.1);
+  margin-bottom: 8px;
+  border-radius: 4px;
+  ion-label { color: #00ffff !important; font-size: 0.65rem !important; text-transform: uppercase; }
+  ion-input { --color: #fff; }
+}
+
+.neon-button {
+  --border-color: #00ffff;
+  --color: #00ffff;
+  font-weight: 800;
+  letter-spacing: 1px;
+  box-shadow: inset 0 0 10px rgba(0, 255, 255, 0.2);
+}
+
+.section-title {
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 1.1rem;
+  text-shadow: 0 0 5px rgba(0, 255, 255, 0.5);
+}
+
+.tech-trainer-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  margin: 5px;
+  border-radius: 0 10px 10px 0;
+  position: relative;
+  
+  .card-edge {
+    position: absolute;
+    left: 0; top: 0; bottom: 0; width: 3px;
+    background: #00ffff;
+    box-shadow: 0 0 10px #00ffff;
+  }
+}
+
+.unit-name { color: #fff; font-weight: 800; text-transform: uppercase; margin: 0; }
+.unit-spec { color: #00ffff; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; }
+
+.status-hex {
+  border: 1px solid;
+  padding: 2px 8px;
+  font-size: 0.6rem;
+  color: #fff;
+  text-transform: uppercase;
+}
+
+.contact-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-left: 10px;
+  .comms-btn { --color: #aaa; font-size: 0.65rem; }
+}
+
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }

@@ -1,0 +1,7 @@
+{
+  "name": "gym-mobile-app",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

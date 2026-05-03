@@ -1,0 +1,74 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/members"></ion-back-button>
+    </ion-buttons>
+    <ion-title style="font-weight: 800;">ADD NEW MEMBER</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content color="light">
+  <div style="padding: 20px;">
+    <ion-card style="margin: 0; border-radius: 15px;">
+      <ion-card-header>
+        <ion-card-title style="font-weight: 700; color: var(--ion-color-primary);">Member Details</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <ion-item lines="full">
+          <ion-label position="stacked">First Name *</ion-label>
+          <ion-input [(ngModel)]="memberData.firstName" placeholder="Enter first name" type="text"></ion-input>
+        </ion-item>
+
+        <ion-item lines="full" style="margin-top: 10px;">
+          <ion-label position="stacked">Last Name *</ion-label>
+          <ion-input [(ngModel)]="memberData.lastName" placeholder="Enter last name" type="text"></ion-input>
+        </ion-item>
+
+        <ion-item lines="full" style="margin-top: 10px;">
+          <ion-label position="stacked">Phone Number *</ion-label>
+          <ion-input [(ngModel)]="memberData.phone" placeholder="e.g. 0123456789" type="tel"></ion-input>
+        </ion-item>
+
+        <ion-item lines="full" style="margin-top: 10px;">
+          <ion-label position="stacked">Email Address</ion-label>
+          <ion-input [(ngModel)]="memberData.email" placeholder="email@example.com" type="email"></ion-input>
+        </ion-item>
+
+        <ion-item lines="full" style="margin-top: 10px;">
+          <ion-label position="stacked">Registration Fee (Amount) *</ion-label>
+          <ion-input 
+            [(ngModel)]="memberData.price" 
+            name="price" 
+            placeholder="0.00" 
+            type="number" 
+            inputmode="decimal">
+          </ion-input>
+        </ion-item>
+
+        <ion-item lines="full" style="margin-top: 10px;">
+          <ion-label position="stacked">Initial Status</ion-label>
+          <ion-select [(ngModel)]="memberData.status">
+            <ion-select-option value="Active">Active</ion-select-option>
+            <ion-select-option value="Inactive">Inactive</ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <ion-button expand="block" style="margin-top: 30px; --border-radius: 10px;" (click)="saveMember()">
+          Register Member
+        </ion-button>
+
+        <ion-button *ngIf="lastReceipt" 
+                    expand="block" 
+                    fill="outline" 
+                    color="success" 
+                    style="margin-top: 15px; --border-radius: 10px;" 
+                    (click)="downloadReceipt(lastReceipt)">
+          <ion-icon name="download-outline" slot="start"></ion-icon>
+          Download Receipt
+        </ion-button>
+
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

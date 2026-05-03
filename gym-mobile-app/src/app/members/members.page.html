@@ -1,0 +1,95 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar style="--background: transparent;">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" color="light"></ion-back-button>
+    </ion-buttons>
+    <ion-title style="font-weight: 800; letter-spacing: 1px; color: white;">MANAGE MEMBERS</ion-title>
+  </ion-toolbar>
+  
+  <ion-toolbar style="--background: transparent; padding: 0 10px 10px 10px;">
+    <ion-searchbar 
+      placeholder="Search name or phone..." 
+      (ionInput)="filterMembers($event)"
+      style="--background: rgba(255,255,255,0.2); --color: white; --placeholder-color: #ddd; --icon-color: white; --border-radius: 12px;">
+    </ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="admin-background">
+  <ion-list inset="true" style="margin-top: 10px; background: transparent;" class="action-list">
+    
+    <ion-item-sliding *ngFor="let member of filteredMembers" #slidingItem>
+      
+      <ion-item button detail="false" (click)="viewDetails(member)" class="glass-item">
+        <div class="icon-box" slot="start" style="background: rgba(255, 255, 255, 0.2); padding: 10px; border-radius: 12px;">
+          <ion-icon name="person-outline" color="light"></ion-icon>
+        </div>
+        
+        <ion-label>
+          <h2 style="font-weight: 700; text-transform: capitalize; color: white;">
+            {{ member.firstName }} {{ member.lastName }}
+          </h2>
+          <p style="display: flex; align-items: center; gap: 5px; margin-bottom: 2px; color: #ddd;">
+            <ion-icon name="call-outline" style="font-size: 14px;"></ion-icon>
+            {{ member.phone }}
+          </p>
+          
+          <p *ngIf="member.status === 'Active' && member.endDate" style="color: #55efc4; font-weight: 600; font-size: 0.8rem;">
+            <ion-icon name="time-outline" style="vertical-align: middle;"></ion-icon>
+            Expires: {{ member.endDate | date:'mediumDate' }}
+          </p>
+
+          <p *ngIf="member.status === 'Active' && !member.endDate && !member.needsReRegistration" style="color: #ffc400; font-weight: 600; font-size: 0.8rem;">
+            <ion-icon name="alert-circle-outline" style="vertical-align: middle;"></ion-icon>
+            Subscription Pending
+          </p>
+
+          <p *ngIf="member.needsReRegistration" style="color: #ff7675; font-weight: 800; font-size: 0.8rem;">
+            <ion-icon name="warning-outline" style="vertical-align: middle;"></ion-icon>
+            EXPIRED: NEEDS RE-REGISTRATION
+          </p>
+        </ion-label>
+
+        <ion-badge [color]="member.needsReRegistration ? 'dark' : (member.status === 'Active' ? 'success' : 'danger')" slot="end" style="padding: 8px 12px; border-radius: 8px; margin-right: 10px;">
+          {{ member.needsReRegistration ? 'ARCHIVED' : member.status }}
+        </ion-badge>
+
+        <ion-button slot="end" fill="clear" (click)="openQRPass(member); $event.stopPropagation()" style="--color: white;">
+          <ion-icon name="qr-code-outline" style="font-size: 20px; color: #3880ff;"></ion-icon>
+        </ion-button>
+
+        <ion-button slot="end" fill="clear" (click)="openEditModal(member); $event.stopPropagation()" style="--color: white;">
+          <ion-icon name="create-outline" style="font-size: 20px; color: #ffc400;"></ion-icon>
+        </ion-button>
+
+        <ion-button slot="end" fill="clear" (click)="generateReceiptFromList(member); $event.stopPropagation()" style="--color: white;">
+          <ion-icon name="download-outline" style="font-size: 20px; color: #55efc4;"></ion-icon>
+        </ion-button>
+      </ion-item>
+
+      <ion-item-options side="end">
+        <ion-item-option color="warning" (click)="toggleStatus(member); slidingItem.close()">
+          <ion-icon slot="icon-only" [name]="member.status === 'Active' ? 'pause-outline' : 'play-outline'"></ion-icon>
+        </ion-item-option>
+        
+        <ion-item-option color="danger" (click)="removeMember(member._id || member.id); slidingItem.close()">
+          <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+        </ion-item-option>
+      </ion-item-options>
+
+    </ion-item-sliding>
+
+  </ion-list>
+
+  <div *ngIf="filteredMembers.length === 0" class="ion-text-center" style="margin-top: 80px; opacity: 0.6; color: white;">
+    <ion-icon [name]="members.length === 0 ? 'people-outline' : 'search-outline'" style="font-size: 5rem;"></ion-icon>
+    <h3 style="font-weight: 600;">{{ members.length === 0 ? 'No members yet' : 'No matches found' }}</h3>
+    <p>{{ members.length === 0 ? 'Tap the + button to register someone.' : 'Try a different name or phone number.' }}</p>
+  </div>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button color="primary" (click)="goToAddMember()">
+      <ion-icon name="add-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

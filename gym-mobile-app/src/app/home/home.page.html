@@ -1,0 +1,165 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="primary" style="--background: var(--ion-color-primary);">
+    <ion-title style="font-weight: 800; letter-spacing: 1px;">GYM MASTER PRO</ion-title>
+    
+    <ion-buttons slot="end">
+      <ion-button (click)="logout()" fill="clear" style="--color: white;">
+        <ion-icon 
+          slot="icon-only" 
+          name="log-out-outline" 
+          style="font-size: 1.8rem; color: white !important; opacity: 1 !important;">
+        </ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="admin-background">
+  <div class="pro-header" style="padding-top: 20px;">
+    <div class="welcome-container">
+      <div class="welcome-section">
+        <h1 style="font-weight: 800; margin: 0;">Hello, Admin!</h1>
+        <p style="opacity: 0.9;">Your gym is running smoothly today.</p>
+      </div>
+      
+      <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 10px;">
+        <div class="status-badge">
+          <div class="pulse-dot"></div>
+          <span>Live System</span>
+        </div>
+        <ion-button (click)="logout()" fill="clear" color="light" size="small" style="--opacity: 0.8;">
+          <ion-icon slot="start" name="log-out-outline"></ion-icon>
+          Logout
+        </ion-button>
+      </div>
+    </div>
+  </div>
+
+  <div class="dashboard-container">
+    <ion-grid>
+      <ion-row>
+        <ion-col size="4">
+          <ion-card color="success" class="stat-card">
+            <ion-card-header>
+              <ion-card-subtitle style="font-weight: 600; opacity: 0.8;">Total</ion-card-subtitle>
+              <ion-card-title style="font-size: 1.5rem; font-weight: 800;">
+                {{ totalMembers }}
+              </ion-card-title>
+            </ion-card-header>
+          </ion-card>
+        </ion-col>
+        <ion-col size="4">
+          <ion-card color="warning" class="stat-card">
+            <ion-card-header>
+              <ion-card-subtitle style="font-weight: 600; opacity: 0.8;">Active</ion-card-subtitle>
+              <ion-card-title style="font-size: 1.5rem; font-weight: 800;">
+                {{ activeMembers }}
+              </ion-card-title>
+            </ion-card-header>
+          </ion-card>
+        </ion-col>
+        <ion-col size="4">
+          <ion-card color="tertiary" class="stat-card">
+            <ion-card-header>
+              <ion-card-subtitle style="font-weight: 600; opacity: 0.8;">Today</ion-card-subtitle>
+              <ion-card-title style="font-size: 1.5rem; font-weight: 800;">
+                {{ checkinsToday }}
+              </ion-card-title>
+            </ion-card-header>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+    <div class="section-divider">
+      <ion-label class="section-label">REAL-TIME TRAFFIC</ion-label>
+      <div class="line"></div>
+    </div>
+
+    <ion-card class="chart-card">
+      <ion-card-header>
+        <ion-card-subtitle>Check-ins per Hour</ion-card-subtitle>
+      </ion-card-header>
+      <ion-card-content>
+        <canvas id="attendanceChart"></canvas>
+      </ion-card-content>
+    </ion-card>
+
+    <div class="section-divider">
+      <ion-label class="section-label">SYSTEM MANAGEMENT</ion-label>
+      <div class="line"></div>
+    </div>
+
+    <ion-list lines="none" class="action-list">
+      <ion-item button detail="true" class="action-item" (click)="router.navigate(['/trainers'])">
+        <div class="icon-box" slot="start" style="background: rgba(56, 128, 255, 0.1);">
+          <ion-icon name="medal-outline" color="primary"></ion-icon>
+        </div>
+        <ion-label>
+          <h2 style="font-weight: 700;">Manage Trainers</h2>
+          <p>Staff Expertise & Profiles</p>
+        </ion-label>
+      </ion-item>
+
+      <ion-item button detail="true" class="action-item" (click)="router.navigate(['/classes'])">
+        <div class="icon-box" slot="start" style="background: rgba(82, 96, 255, 0.1);">
+          <ion-icon name="fitness-outline" style="color: #5260ff;"></ion-icon>
+        </div>
+        <ion-label>
+          <h2 style="font-weight: 700;">Class Management</h2>
+          <p>Schedule & Enrollment</p>
+        </ion-label>
+      </ion-item>
+
+      <ion-item button detail="true" class="action-item" (click)="router.navigate(['/members'])">
+        <div class="icon-box" slot="start">
+          <ion-icon name="people-outline" color="primary"></ion-icon>
+        </div>
+        <ion-label>
+          <h2 style="font-weight: 700;">Manage Members</h2>
+          <p>Database & Info</p>
+        </ion-label>
+      </ion-item>
+
+      <ion-item button detail="true" class="action-item" (click)="router.navigate(['/add-subscription'])">
+        <div class="icon-box" slot="start" style="background: rgba(112, 68, 255, 0.1);">
+          <ion-icon name="card-outline" style="color: #7044ff;"></ion-icon>
+        </div>
+        <ion-label>
+          <h2 style="font-weight: 700;">Add Subscription</h2>
+          <p>Renew Plans & Payments</p>
+        </ion-label>
+      </ion-item>
+
+      <ion-item button detail="true" class="action-item" (click)="router.navigate(['/attendance'])">
+        <div class="icon-box secondary" slot="start">
+          <ion-icon name="calendar-outline" color="secondary"></ion-icon>
+        </div>
+        <ion-label>
+          <h2 style="font-weight: 700;">Today's Attendance</h2>
+          <p>Real-time Entry Tracking</p>
+        </ion-label>
+      </ion-item>
+
+      <ion-item button detail="true" class="action-item" (click)="router.navigate(['/reports'])">
+        <div class="icon-box" slot="start" style="background: rgba(255, 196, 0, 0.1);">
+          <ion-icon name="bar-chart-outline" style="color: #ffc400;"></ion-icon>
+        </div>
+        <ion-label>
+          <h2 style="font-weight: 700;">Financial Reports</h2>
+          <p>View all payments & subscriptions</p>
+        </ion-label>
+      </ion-item>
+
+      <ion-item button detail="true" class="action-item" (click)="router.navigate(['/revenue'])">
+        <div class="icon-box" slot="start" style="background: rgba(45, 211, 111, 0.1);">
+          <ion-icon name="cash-outline" style="color: #2dd36f;"></ion-icon>
+        </div>
+        <ion-label>
+          <h2 style="font-weight: 700;">Revenue Tracking</h2>
+          <p>Visual income breakdown & totals</p>
+        </ion-label>
+      </ion-item>
+    </ion-list>
+  </div>
+</ion-content>

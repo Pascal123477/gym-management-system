@@ -1,0 +1,67 @@
+.custom-register-bg {
+  // ✅ Same gym background with dark overlay
+  --background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                url('/assets/icon/gym-bg.jpg') no-repeat center center / cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.register-wrapper {
+  max-width: 400px;
+  margin: 0 auto;
+  padding-top: 5vh;
+}
+
+.register-header {
+  margin-bottom: 20px;
+  h2 {
+    font-weight: 800;
+    color: #fff; 
+    margin-bottom: 5px;
+  }
+  p {
+    color: #ccc;
+    font-size: 0.9rem;
+  }
+}
+
+.register-card {
+  // ✅ FIXED: Set background to transparent and removed the "glass" blur
+  background: transparent;
+  backdrop-filter: none;
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: none; // Removed shadow for a cleaner transparent look
+  border: none; // Removed border
+}
+
+.custom-item {
+  // ✅ MAINTAINED: Kept items white so the input fields stay visible
+  --background: #fff;
+  --border-radius: 12px;
+  --padding-start: 15px;
+  border: 1px solid #eee;
+  margin-bottom: 10px;
+
+  ion-label {
+    font-weight: 600 !important;
+    color: #444 !important;
+  }
+}
+
+.register-button {
+  --border-radius: 12px;
+  height: 50px;
+  font-weight: 700;
+  margin-top: 20px;
+}
+
+.login-link {
+  margin-top: 20px;
+  // ✅ Kept as Dark Blue as requested
+  --color: #0959ee; 
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-transform: none;
+}

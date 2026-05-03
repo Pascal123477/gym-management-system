@@ -1,0 +1,153 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title style="font-weight: 800; letter-spacing: 1px;">FINANCIAL REPORTS</ion-title>
+    <ion-buttons slot="end" *ngIf="isAuthorized">
+      <ion-button (click)="generatePDF()" [disabled]="subscriptions.length === 0">
+        <ion-icon name="download-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+
+  <ion-toolbar color="primary" style="padding: 0 10px 10px 10px;" *ngIf="isAuthorized">
+    <ion-searchbar 
+      placeholder="Search member name..." 
+      (ionInput)="filterFinancials($event)"
+      style="--background: white; --border-radius: 12px; --placeholder-color: #666;">
+    </ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<!-- UPDATED: Added class="report-bg" and removed color="light" to let the background image show -->
+<ion-content class="report-bg">
+  <div *ngIf="!isAuthorized" class="ion-text-center" style="margin-top: 150px; padding: 20px;">
+    <div style="background: white; border-radius: 50%; width: 100px; height: 100px; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px auto; box-shadow: 0 10px 20px rgba(0,0,0,0.05);">
+      <ion-icon name="lock-closed-outline" color="primary" style="font-size: 3.5rem;"></ion-icon>
+    </div>
+    <h2 style="font-weight: 800; color: #222;">Restricted Module</h2>
+    <p style="color: #666; font-size: 0.9rem;">This section contains sensitive financial data.<br>Admin PIN verification is required.</p>
+    <ion-button expand="block" shape="round" color="primary" class="ion-margin-top" (click)="promptAdminAuth()">
+      <ion-icon name="key-outline" slot="start"></ion-icon>
+      Unlock with PIN
+    </ion-button>
+  </div>
+
+  <div *ngIf="isAuthorized">
+    <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+      <ion-fab-button color="primary" (click)="generatePDF()" [disabled]="subscriptions.length === 0">
+        <ion-icon name="download-outline"></ion-icon>
+      </ion-fab-button>
+    </ion-fab>
+
+    <div class="dashboard-container" style="padding: 10px;">
+      <div style="margin-bottom: 20px;">
+        <ion-card style="border-radius: 20px; margin: 0; background: white; border-left: 8px solid var(--ion-color-success);">
+          <ion-card-content style="padding: 20px;">
+            <p style="color: #666; margin: 0; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">Revenue: {{ selectedMonthName }}</p>
+            <h1 style="color: #222; font-size: 2.2rem; font-weight: 800; margin: 5px 0 0 0;">
+              ZMW {{ totalRevenue | number:'1.2-2' }}
+            </h1>
+          </ion-card-content>
+        </ion-card>
+      </div>
+      
+      <ion-item lines="none" style="--background: white; border-radius: 12px; margin-bottom: 15px; border: 1px solid #eee;">
+        <ion-icon name="calendar-outline" slot="start" color="primary"></ion-icon>
+        <ion-label style="font-weight: 600;">View Month</ion-label>
+        <ion-select [(ngModel)]="selectedMonth" (ionChange)="applyFilter()" interface="popover">
+          <ion-select-option [value]="-1">All Time</ion-select-option>
+          <ion-select-option [value]="0">January</ion-select-option>
+          <ion-select-option [value]="1">February</ion-select-option>
+          <ion-select-option [value]="2">March</ion-select-option>
+          <ion-select-option [value]="3">April</ion-select-option>
+          <ion-select-option [value]="4">May</ion-select-option>
+          <ion-select-option [value]="5">June</ion-select-option>
+          <ion-select-option [value]="6">July</ion-select-option>
+          <ion-select-option [value]="7">August</ion-select-option>
+          <ion-select-option [value]="8">September</ion-select-option>
+          <ion-select-option [value]="9">October</ion-select-option>
+          <ion-select-option [value]="10">November</ion-select-option>
+          <ion-select-option [value]="11">December</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <div class="section-divider" style="margin: 15px 0;">
+        <ion-label class="section-label">SUBSCRIPTION OVERVIEW</ion-label>
+        <div class="line"></div>
+      </div>
+
+      <ion-card style="border-radius: 15px; margin: 0 0 15px 0; background: var(--ion-color-primary); color: white;">
+        <ion-item lines="none" style="--background: transparent; color: white;">
+          <ion-label>
+            <h2 style="font-weight: 800; color: white;">Export Data</h2>
+            <p style="color: rgba(255,255,255,0.8);">Download member list as PDF</p>
+          </ion-label>
+          <ion-button slot="end" fill="clear" style="--color: white;" (click)="generatePDF()">
+            <ion-icon name="document-text-outline" slot="start"></ion-icon>
+            PDF
+          </ion-button>
+        </ion-item>
+      </ion-card>
+
+      <ion-card style="border-radius: 15px; margin: 0;">
+        <ion-grid>
+          <ion-row style="background: #f4f5f8; padding: 10px 0; border-bottom: 2px solid #eee;">
+            <ion-col size="3"><strong style="font-size: 0.65rem;">MEMBER</strong></ion-col>
+            <ion-col size="2" class="ion-text-center"><strong style="font-size: 0.65rem;">REG.</strong></ion-col>
+            <ion-col size="2" class="ion-text-center"><strong style="font-size: 0.65rem;">SUB.</strong></ion-col>
+            <ion-col size="2" class="ion-text-center"><strong style="font-size: 0.65rem;">PLAN</strong></ion-col> 
+            <ion-col size="3" class="ion-text-end"><strong style="font-size: 0.65rem;">EXPIRY</strong></ion-col>
+          </ion-row>
+
+          <ion-row *ngFor="let member of filteredSubscriptions" style="padding: 12px 0; border-bottom: 1px solid #fafafa; align-items: center;">
+            <ion-col size="3">
+              <div style="font-weight: 700; color: #222; font-size: 0.8rem; text-transform: capitalize; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                {{ member.firstName }}
+              </div>
+              <div style="font-size: 0.6rem; color: #3880ff; font-weight: bold;">{{ member.status }}</div>
+            </ion-col>
+            
+            <ion-col size="2" class="ion-text-center">
+              <div [style.color]="isRegistrationExpired(member) ? '#d33' : '#666'" style="font-size: 0.75rem; font-weight: 500;">
+                {{ isRegistrationExpired(member) ? 'EXPIRED' : (member.registrationFee || '0.00') }}
+              </div>
+            </ion-col>
+
+            <ion-col size="2" class="ion-text-center">
+              <div style="font-size: 0.75rem; font-weight: 500; color: #3880ff;">
+                {{ member.subPrice || '0.00' }}
+              </div>
+            </ion-col>
+
+            <ion-col size="2" class="ion-text-center">
+              <div style="font-size: 0.7rem; font-weight: 800; color: #2dd36f; text-transform: uppercase;">
+                {{ member.planType || 'N/A' }}
+              </div>
+            </ion-col>
+
+            <ion-col size="3" class="ion-text-end">
+              <div style="font-size: 0.7rem; color: #d33; font-weight: 700;">
+                {{ member.endDate ? (member.endDate | date:'dd/MM/yy') : '---' }}
+              </div>
+              <div style="display: flex; align-items: center; justify-content: flex-end; gap: 4px; margin-top: 2px;">
+                <ion-badge [color]="member.status === 'Active' ? 'success' : 'danger'" style="font-size: 0.5rem; padding: 2px 4px;">
+                  {{ member.status === 'Active' ? 'ACT' : 'INA' }}
+                </ion-badge>
+                <ion-button fill="clear" size="small" style="height: 18px; margin: 0; padding: 0;" (click)="downloadReceipt(member)">
+                  <ion-icon name="receipt-outline" slot="icon-only" style="font-size: 14px; color: #3880ff;"></ion-icon>
+                </ion-button>
+              </div>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </ion-card>
+
+      <div *ngIf="filteredSubscriptions.length === 0" class="ion-text-center" style="margin-top: 80px; opacity: 0.4;">
+        <ion-icon name="search-outline" style="font-size: 4rem;"></ion-icon>
+        <h3 style="font-weight: 600;">No records found</h3>
+      </div>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,75 @@
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar class="high-tech-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/dashboard" color="light"></ion-back-button>
+    </ion-buttons>
+    <ion-title style="font-weight: 800; letter-spacing: 2px;">UNIT_REGISTRY</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding tech-bg">
+  <div class="welcome-section">
+    <h1 class="glitch-text">Gym Experts</h1>
+    <p class="status-line"><span class="status-dot"></span> PERSONNEL_SYSTEM_ACTIVE</p>
+  </div>
+
+  <!-- Advanced Glass Registration Card -->
+  <ion-card class="main-card">
+    <ion-card-header style="padding-bottom: 5px;">
+      <ion-card-title class="tech-header">REGISTER_NEW_UNIT</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content style="padding-top: 0;">
+      <ion-item lines="none" class="tech-item">
+        <ion-label position="stacked">FULL_NAME</ion-label>
+        <ion-input [(ngModel)]="newTrainer.name" placeholder="Designation..."></ion-input>
+      </ion-item>
+
+      <ion-item lines="none" class="tech-item">
+        <ion-label position="stacked">SPECIALIZATION_CODE</ion-label>
+        <ion-input [(ngModel)]="newTrainer.specialization" placeholder="e.g. Bodybuilding..."></ion-input>
+      </ion-item>
+
+      <ion-item lines="none" class="tech-item">
+        <ion-label position="stacked">COMMS_CHANNEL</ion-label>
+        <ion-input [(ngModel)]="newTrainer.phone" type="tel" placeholder="+260..."></ion-input>
+      </ion-item>
+
+      <ion-button expand="block" fill="outline" class="neon-button" (click)="saveTrainer()">
+        <ion-icon name="person-add-outline" slot="start"></ion-icon>
+        DEPLOY TO STAFF
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <h3 class="section-title">ACTIVE_TEAM_MEMBERS</h3>
+  
+  <ion-grid class="ion-no-padding">
+    <ion-row>
+      <ion-col size="12" size-md="6" *ngFor="let t of trainers">
+        <div class="tech-trainer-card">
+          <div class="card-edge"></div>
+          <ion-item lines="none" style="--background: transparent;">
+            <ion-avatar slot="start" class="tech-avatar">
+              <img [src]="'https://ui-avatars.com/api/?name=' + t.name + '&background=00ffff&color=000'" />
+            </ion-avatar>
+            <ion-label>
+              <h2 class="unit-name">{{ t.name }}</h2>
+              <p class="unit-spec">{{ t.specialization }}</p>
+            </ion-label>
+            <div slot="end" class="status-hex" [style.border-color]="t.status === 'Active' ? '#00ff00' : '#ff0000'">
+              <span class="val">{{ t.status || 'ACTIVE' }}</span>
+            </div>
+          </ion-item>
+          
+          <div class="contact-footer">
+            <ion-button fill="clear" size="small" [href]="'tel:' + t.phone" class="comms-btn">
+              <ion-icon name="call-outline" slot="start"></ion-icon>
+              CHANNEL: {{ t.phone }}
+            </ion-button>
+          </div>
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

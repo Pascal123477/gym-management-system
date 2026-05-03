@@ -1,0 +1,128 @@
+ion-content {
+  // Maintaining your specific file path and fixed background logic
+  --background: linear-gradient(rgba(0, 10, 20, 0.4), rgba(0, 5, 10, 0.9)), 
+                url('../../../src/assets/icon/gym-rev.jpg') no-repeat center center / cover;
+  --fixed-background: true;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    // Tech-style radial overlay for depth
+    background: radial-gradient(circle, rgba(0, 20, 30, 0.2) 0%, rgba(0, 5, 10, 0.8) 100%);
+    z-index: -1;
+  }
+}
+
+.high-tech-toolbar {
+  --background: rgba(0, 10, 20, 0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 2px solid rgba(0, 255, 255, 0.3);
+  --color: #ffffff;
+}
+
+// Global High-Tech Title Styling
+ion-title {
+  font-weight: 800 !important;
+  letter-spacing: 2px;
+  color: #ffffff;
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.8);
+  text-transform: uppercase;
+}
+
+.glitch-text {
+  color: #fff;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.6);
+}
+
+.status-line {
+  color: #00ffff;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  .status-dot {
+    display: inline-block;
+    width: 8px; height: 8px;
+    background: #00ff00;
+    border-radius: 50%;
+    margin-right: 8px;
+    box-shadow: 0 0 8px #00ff00;
+  }
+}
+
+// Module Styling
+.main-revenue-card {
+  // Your green gradient logic evolved for a tech look
+  background: linear-gradient(135deg, rgba(46, 204, 113, 0.2), rgba(39, 174, 96, 0.4)) !important;
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 255, 150, 0.3);
+  border-left: 5px solid #2ecc71;
+  border-radius: 4px;
+
+  .revenue-value { 
+    font-size: 2.2rem; 
+    font-weight: 800; 
+    color: #fff; 
+    text-shadow: 0 0 15px rgba(46, 204, 113, 0.6); 
+  }
+  .tech-label { color: #2ecc71; font-weight: 700; letter-spacing: 1px; font-size: 0.7rem; }
+}
+
+.analytics-card {
+  background: rgba(255, 255, 255, 0.03) !important;
+  backdrop-filter: blur(25px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  .tech-header { color: #00ffff !important; font-size: 0.8rem; letter-spacing: 1px; }
+}
+
+.stat-module {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 12px;
+  margin: 5px;
+  border-radius: 4px;
+
+  .module-label { color: #00ffff; font-size: 0.65rem; letter-spacing: 1px; font-weight: 600; }
+  .module-value { color: #fff; font-weight: 800; font-size: 1.3rem; margin: 8px 0; }
+  .module-icon { font-size: 1.2rem; margin-right: 5px; vertical-align: middle; color: #00ffff; }
+  
+  .module-bar { 
+    height: 2px; width: 45%; background: #00ffff; 
+    box-shadow: 0 0 8px #00ffff;
+    &.secondary { background: #2ecc71; box-shadow: 0 0 8px #2ecc71; }
+  }
+}
+
+.traffic-module {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 0 8px 8px 0;
+  position: relative;
+  margin-top: 10px;
+  
+  .card-edge { 
+    position: absolute; left: 0; top: 0; bottom: 0; width: 4px; 
+    background: #00ffff; box-shadow: 0 0 10px #00ffff; 
+  }
+  
+  .traffic-title { color: #fff; font-weight: 700; font-size: 0.9rem; text-transform: uppercase; }
+  .traffic-subtitle { color: #00ffff; font-size: 0.75rem; letter-spacing: 0.5px; }
+}
+
+// Spinner Styling
+.loading-container {
+  margin-top: 60px;
+  .loading-text { color: #00ffff; font-size: 0.7rem; letter-spacing: 2px; margin-top: 15px; font-weight: 600; }
+}
+
+// Keeping your original card logic for backward compatibility if needed
+ion-card {
+  backdrop-filter: blur(5px);
+  // Replaced original white background with a dark tech transparency
+  background: rgba(0, 20, 30, 0.6) !important;
+  color: #fff;
+}

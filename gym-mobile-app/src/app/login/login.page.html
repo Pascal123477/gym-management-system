@@ -1,0 +1,41 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar style="--background: transparent;">
+    <ion-title style="font-weight: 800; letter-spacing: 1px; color: rgb(119, 10, 245); text-align: center;">GYM ADMIN LOGIN</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding custom-login-bg">
+  <div class="login-wrapper">
+    <div class="login-header ion-text-center">
+      <ion-icon name="fitness-outline" class="login-logo"></ion-icon>
+      <h2>Welcome Back</h2>
+      <p>Train hard, stay consistent.</p>
+    </div>
+
+    <div class="login-card">
+      <ion-item lines="none" class="custom-item">
+        <ion-label position="stacked">Username</ion-label>
+        <ion-input [(ngModel)]="loginData.username" type="text" placeholder="Enter username"></ion-input>
+      </ion-item>
+
+      <ion-item lines="none" class="custom-item ion-margin-top">
+        <ion-label position="stacked">Password</ion-label>
+        <ion-input [(ngModel)]="loginData.password" type="password" placeholder="Enter password"></ion-input>
+      </ion-item>
+
+      <ion-button expand="block" (click)="onLogin()" class="login-button ion-margin-top">
+        Login
+      </ion-button>
+
+      <div class="ion-text-center forgot-pw-container">
+        <ion-button fill="clear" size="small" (click)="forgotPassword()" class="forgot-btn">
+          Forgot Password?
+        </ion-button>
+      </div>
+    </div>
+
+    <ion-button fill="clear" expand="block" (click)="goToRegister()" class="register-link">
+      No account? <strong style="margin-left: 5px; color: var(--ion-color-primary);">Register here</strong>
+    </ion-button>
+  </div>
+</ion-content>

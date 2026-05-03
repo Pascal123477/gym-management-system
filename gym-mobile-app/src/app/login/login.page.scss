@@ -1,0 +1,86 @@
+.custom-login-bg {
+  --background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                url('/assets/icon/gym-bg.jpg') no-repeat center center / cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-wrapper {
+  max-width: 400px;
+  margin: 0 auto;
+  padding-top: 10vh;
+}
+
+.login-header {
+  margin-bottom: 30px;
+  h2 {
+    font-weight: 800;
+    color: #fff; 
+    margin-bottom: 5px;
+  }
+  p {
+    color: #ccc;
+    font-size: 0.9rem;
+  }
+}
+
+.login-logo {
+  font-size: 4rem;
+  color: var(--ion-color-primary);
+  margin-bottom: 10px;
+}
+
+.login-card {
+  // ✅ UPDATED: Set to transparent and removed border/shadow
+  background: transparent;
+  backdrop-filter: none;
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: none;
+  border: none;
+}
+
+.custom-item {
+  --background: #fff;
+  --border-radius: 12px;
+  --padding-start: 15px;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+  border: 1px solid #eee;
+  margin-bottom: 10px;
+
+  ion-label {
+    font-weight: 600 !important;
+    color: #444 !important;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px !important;
+  }
+}
+
+.login-button {
+  --border-radius: 12px;
+  --box-shadow: 0 4px 15px rgba(56, 128, 255, 0.3);
+  height: 50px;
+  font-weight: 700;
+  font-size: 1rem;
+  margin-top: 25px;
+}
+
+.forgot-pw-container {
+  margin-top: 10px;
+}
+
+.forgot-btn {
+  // ✅ UPDATED: Set to Dark Blue and bold weight
+  --color: #077aec; 
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: none;
+}
+
+.register-link {
+  margin-top: 20px;
+  --color: #fff; 
+  font-size: 0.9rem;
+  text-transform: none;
+}

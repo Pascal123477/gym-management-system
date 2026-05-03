@@ -1,0 +1,87 @@
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar class="high-tech-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" color="light"></ion-back-button>
+    </ion-buttons>
+    <ion-title style="font-weight: 800; letter-spacing: 2px;">REVENUE_CONTROL</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding revenue-bg">
+  <div class="welcome-section">
+    <h1 class="glitch-text">Financials</h1>
+    <p class="status-line"><span class="status-dot"></span> ENCRYPTED_LEDGER_ACTIVE</p>
+  </div>
+
+  <div *ngIf="revenueData">
+    <!-- Main Revenue Module -->
+    <ion-card class="main-revenue-card">
+      <ion-card-header>
+        <ion-card-subtitle class="tech-label">TOTAL_NET_REVENUE</ion-card-subtitle>
+        <ion-card-title class="revenue-value">
+          {{ revenueData.currency }} {{ revenueData.totalRevenue | number:'1.2-2' }}
+        </ion-card-title>
+      </ion-card-header>
+    </ion-card>
+
+    <!-- Analytics Chart Module -->
+    <ion-card class="analytics-card">
+      <ion-card-header>
+        <ion-card-title class="tech-header">REVENUE_SPLIT_ANALYTICS</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div style="height: 250px; position: relative;">
+          <canvas #revenueChart></canvas>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Data Grid -->
+    <ion-grid class="ion-no-padding">
+      <ion-row>
+        <ion-col size="6">
+          <div class="stat-module">
+            <div class="module-header">
+              <ion-icon name="person-add-outline" class="module-icon"></ion-icon>
+              <span class="module-label">REGISTRATIONS</span>
+            </div>
+            <h2 class="module-value">{{ revenueData.registrationRevenue | number:'1.0-0' }}</h2>
+            <div class="module-bar"></div>
+          </div>
+        </ion-col>
+
+        <ion-col size="6">
+          <div class="stat-module">
+            <div class="module-header">
+              <ion-icon name="card-outline" class="module-icon success"></ion-icon>
+              <span class="module-label">PAYMENTS</span>
+            </div>
+            <h2 class="module-value">{{ revenueData.paymentRevenue | number:'1.0-0' }}</h2>
+            <div class="module-bar secondary"></div>
+          </div>
+        </ion-col>
+      </ion-row>
+
+      <ion-row style="margin-top: 10px;">
+        <ion-col size="12">
+          <div class="traffic-module">
+            <div class="card-edge"></div>
+            <ion-item lines="none" style="--background: transparent;">
+              <ion-icon name="checkmark-circle-outline" slot="start" style="color: #00ffff;"></ion-icon>
+              <ion-label>
+                <h3 class="traffic-title">TOTAL_GYM_TRAFFIC</h3>
+                <p class="traffic-subtitle">{{ revenueData.totalCheckIns }} SUCCESSFUL_CHECK_INS</p>
+              </ion-label>
+            </ion-item>
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="!revenueData" class="ion-text-center loading-container">
+    <ion-spinner name="crescent" style="--color: #00ffff;"></ion-spinner>
+    <p class="loading-text">CALCULATING_REVENUE_PORTAL...</p>
+  </div>
+</ion-content>

@@ -1,0 +1,49 @@
+/* --- Background Image Logic --- */
+.admin-background {
+  --background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                url('/assets/icon/admin-big.jpg') no-repeat center center / cover;
+}
+
+.members-container {
+  padding: 15px;
+}
+
+.custom-search {
+  --background: rgba(255, 255, 255, 0.15);
+  --color: white;
+  --placeholder-color: #ccc;
+  --icon-color: #ccc;
+  --border-radius: 15px;
+  backdrop-filter: blur(10px);
+  margin-bottom: 20px;
+}
+
+.glass-list {
+  background: transparent;
+}
+
+.glass-item {
+  // ✅ Frosted glass effect for each member row
+  --background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  --border-radius: 20px;
+  margin-bottom: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+
+  .avatar-placeholder {
+    width: 100%;
+    height: 100%;
+    background: var(--ion-color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    border-radius: 50%;
+  }
+}
+
+ion-back-button {
+  --color: white;
+}

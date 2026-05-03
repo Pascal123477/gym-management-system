@@ -1,0 +1,115 @@
+.welcome-section {
+  padding: 10px;
+  h1 { 
+    font-weight: 800; 
+    color: #ffffff; 
+    margin: 0; 
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.7); // Cyan neon glow
+  }
+  p { 
+    color: #00ffff; // High-tech Cyan
+    margin-top: 5px; 
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+  }
+}
+
+.main-card {
+  border-radius: 4px; // Sharper edges for a technical look
+  box-shadow: none; 
+  background: rgba(255, 255, 255, 0.03) !important; // Deeper transparency
+  backdrop-filter: blur(25px); // Heavier blur for "Glass 2.0"
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-left: 4px solid #00ffff; // Cyberpunk accent line
+  margin-top: 5px; 
+}
+
+.class-item {
+  --background: rgba(255, 255, 255, 0.05) !important; 
+  --color: #ffffff;
+  border-radius: 0 12px 12px 0; // Asymmetric tech look
+  margin-bottom: 10px;
+  backdrop-filter: blur(10px);
+  border-left: 3px solid #00ffff; // Matching accent
+  
+  h2 { font-weight: 800; color: #ffffff; text-transform: uppercase; } 
+  p { color: #eeeeee; }
+}
+
+.section-title { 
+  margin-left: 10px; 
+  font-weight: 700; 
+  color: #ffffff; 
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 0 0 5px rgba(0, 255, 255, 0.5);
+}
+
+ion-content {
+    --background: url('../../../assets/icon/gym-class.jpg') no-repeat center center / cover;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        // Darker radial gradient for depth
+        background: radial-gradient(circle, rgba(0, 20, 30, 0.4) 0%, rgba(0, 5, 10, 0.8) 100%);
+        z-index: -1;
+    }
+}
+
+// Global reset for high-tech transparency
+ion-item, ion-card {
+    --background: transparent; 
+    --border-color: rgba(0, 255, 255, 0.1);
+    border-radius: 4px;
+}
+
+// High-tech labels and inputs
+ion-label {
+    color: #00ffff !important; // Cyan labels
+    text-transform: uppercase;
+    font-size: 0.65rem !important;
+    letter-spacing: 1px;
+}
+
+ion-input, ion-select {
+    --color: #ffffff !important;
+    color: #ffffff !important;
+    background: rgba(0, 0, 0, 0.2); // Sunken input look
+    border-radius: 4px;
+    margin-top: 4px;
+}
+
+// Added styling for the Deploy button and tags
+.neon-button {
+  --border-color: #00ffff;
+  --color: #00ffff;
+  margin-top: 15px;
+  font-weight: 800;
+}
+
+.tag {
+  font-size: 0.6rem;
+  color: #00ffff;
+  background: rgba(0, 255, 255, 0.1);
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-right: 5px;
+  border: 1px solid rgba(0, 255, 255, 0.2);
+}
+
+.capacity-hex {
+  border: 1px solid #00ffff;
+  padding: 4px;
+  text-align: center;
+  background: rgba(0, 255, 255, 0.05);
+}

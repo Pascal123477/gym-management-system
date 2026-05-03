@@ -1,0 +1,59 @@
+/* --- Background Image Logic --- */
+.admin-background {
+  --background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                url('/assets/icon/admin-big.jpg') no-repeat center center / cover;
+}
+
+.subscription-container {
+  padding: 20px;
+}
+
+.glass-card {
+  // ✅ Frosted glass effect for the input area
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  padding: 20px;
+  border-radius: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+// ✅ NEW: Specific styling for the outline items in your HTML
+.custom-glass-item {
+  --background: transparent;
+  --color: white;
+  --placeholder-color: rgba(255, 255, 255, 0.7);
+  --highlight-color-focused: var(--ion-color-primary);
+  
+  // This makes the outline borders visible on the dark background
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  margin-bottom: 15px;
+
+  ion-label {
+    color: white !important;
+    font-weight: 600 !important;
+  }
+}
+
+.custom-item {
+  // ✅ Semi-transparent white rounded input bars
+  --background: rgba(255, 255, 255, 0.9);
+  --border-radius: 12px;
+  --padding-start: 15px;
+  margin-bottom: 10px;
+
+  ion-label {
+    font-weight: 700 !important;
+    color: #333 !important;
+    letter-spacing: 0.5px;
+  }
+}
+
+.login-button {
+  --border-radius: 12px;
+  --box-shadow: 0 4px 15px rgba(56, 128, 255, 0.4);
+  height: 55px;
+  font-weight: 700;
+  margin-top: 25px;
+}
